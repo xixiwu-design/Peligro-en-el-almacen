@@ -13,6 +13,9 @@ public class JugadorColisionController : MonoBehaviour
     [Header("Componentes")]
     [SerializeField] private Collider jugadorCollider;
     [SerializeField] private Rigidbody rb;
+    [SerializeField] public Animator animatorController;
+   
+    bool estaEmpujando = false;
 
 
     private CajaController cajaActual;
@@ -30,8 +33,14 @@ public class JugadorColisionController : MonoBehaviour
 
         if (rb == null)
             rb = GetComponent<Rigidbody>();
-    }
 
+       
+            
+    }
+    public bool GetEmpujando()
+    {
+        return estaEmpujando;
+    }
     public void PrepararFrame()
     {
         CancelarEmpuje();
@@ -277,16 +286,20 @@ public class JugadorColisionController : MonoBehaviour
             return;
 
         rb.MovePosition(rb.position + desplazamiento);
+
+        estaEmpujando = true;
     }
 
     private void CancelarEmpuje()
+{
+    if (cajaActual != null)
     {
-        if (cajaActual != null)
-        {
-            cajaActual.CancelarEmpuje(this);
-            cajaActual = null;
-        }
+        cajaActual.CancelarEmpuje(this);
+        cajaActual = null;
     }
+
+    estaEmpujando = false;
+}
 
     void OnDisable()
     {
