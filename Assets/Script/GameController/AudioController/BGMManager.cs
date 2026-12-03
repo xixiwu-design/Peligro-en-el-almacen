@@ -10,9 +10,9 @@ public class BGManager : MonoBehaviour
 
     [Header("BGM")]
     public AudioClip MenuBGM;
-    public AudioClip JuegoBGM;
-    public AudioClip GanadoBGM;
-    public AudioClip FalladoBGM;
+    public AudioClip Juego1BGM;
+    public AudioClip Juego2BGM;
+    public AudioClip PausaBGM;
 
     private void Awake()
     {
@@ -26,6 +26,7 @@ public class BGManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         SceneManager.sceneLoaded += CambiarMusica;
+        SceneManager.sceneUnloaded += AlDescargarEscena;
     }
 
     private void Start()
@@ -37,27 +38,40 @@ public class BGManager : MonoBehaviour
     {
         AudioClip nuevaMusica = null;
 
-        if (escena.name == "Menu")
+        if (escena.name == "Menu" ||
+            escena.name == "Inicio" ||
+            escena.name == "HistoriajugadorUno" ||
+            escena.name == "HistoriajugadorDos"||
+            escena.name == "Ganado")
             nuevaMusica = MenuBGM;
 
-        else if (escena.name == "1 Jugadores1" ||
-                 escena.name == "1 Jugadores2" ||
-                 escena.name == "1 Jugadores3" ||
-                 escena.name == "1 Jugadores4" ||
-                 escena.name == "1 Jugadores5" ||
-                 escena.name == "2 Jugadores1" ||
-                 escena.name == "2 Jugadores2" ||
-                 escena.name == "2 Jugadores3" || 
-                 escena.name == "2 Jugadores4" ||
-                 escena.name == "2 Jugadores5")
-            nuevaMusica = JuegoBGM;
+        else if (escena.name == "1Jugadores 1" ||
+                 escena.name == "1Jugadores 2" ||
+                 escena.name == "1Jugadores 3" ||
+                 escena.name == "1Jugadores 4" ||
+                 escena.name == "1Jugadores 5")
+            nuevaMusica = Juego1BGM;
 
+        else if (escena.name == "2Jugadores 1" ||
+                 escena.name == "2Jugadores 2" ||
+                 escena.name == "2Jugadores 3" ||
+                 escena.name == "2Jugadores 4" ||
+                 escena.name == "2Jugadores 5")
+            nuevaMusica = Juego2BGM;
 
-        else if (escena.name == "Ganado")
-            nuevaMusica = GanadoBGM;
+        else if (escena.name == "SigienteNivel" ||
+                 escena.name == "Fallado")
+        {
+            if (GameManager.Instance == null)
+                Debug.LogWarning("No se pudo determinar el modo de juego para la escena: " + escena.name);
+            else
+                nuevaMusica = GameManager.Instance.DosJugadores ? Juego2BGM : Juego1BGM;
+        }
 
-        else if (escena.name == "Fallado")
-            nuevaMusica = FalladoBGM;
+        else if (escena.name == "EscenaPausa"||
+                 escena.name == "EscenaInstrucciones"||
+                 escena.name == "EscenaSonido")
+            nuevaMusica = PausaBGM;
 
         if (musica.clip == nuevaMusica)
             return;
@@ -72,8 +86,19 @@ public class BGManager : MonoBehaviour
         }
     }
 
+    private void AlDescargarEscena(Scene escena)
+    {
+        if (escena.name == "EscenaPausa" ||
+            escena.name == "EscenaInstrucciones" ||
+            escena.name == "EscenaSonido")
+        {
+            CambiarMusica(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+        }
+    }
+
     private void OnDestroy()
     {
         SceneManager.sceneLoaded -= CambiarMusica;
+        SceneManager.sceneUnloaded -= AlDescargarEscena;
     }
 }
