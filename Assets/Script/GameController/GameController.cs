@@ -25,15 +25,24 @@ public class GameManager : MonoBehaviour
     // inicia modo solo
     public void IniciarModoSolo()
     {
-        DosJugadores = false;
+        EstablecerModo(false);
         SceneManager.LoadScene("1Jugadores 1");
     }
 
-    // Inicia modo dole
     public void IniciarModoDoble()
     {
-        DosJugadores = true;
+        EstablecerModo(true);
         SceneManager.LoadScene("2Jugadores 1");
+    }
+
+    private void EstablecerModo(bool dosJugadores)
+    {
+        DosJugadores = dosJugadores;
+
+        if (Instance != null)
+            Instance.DosJugadores = dosJugadores;
+
+        Debug.Log("Modo actual: " + dosJugadores);
     }
 
     // Cuando termina nivel ir al Sigiente Pagina

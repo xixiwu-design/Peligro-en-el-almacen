@@ -9,7 +9,7 @@ public class SFXManager : MonoBehaviour
 
     public AudioClip Clic;
     public AudioClip Caja;
-    public AudioClip SigiuentePagina;
+    public AudioClip SiguientePagina;
 
     private void Awake()
     {
@@ -33,7 +33,7 @@ public class SFXManager : MonoBehaviour
     }
 
     // Sonido de clic boton
-    public void SonidoClic()
+    public void SonidoClicNormal()
     {
         ReproducirSonido(Clic);
     }
@@ -46,7 +46,7 @@ public class SFXManager : MonoBehaviour
 
     public void SonidoSiguientePagina()
     {
-        ReproducirSonido(SigiuentePagina);
+        ReproducirSonido(SiguientePagina);
     }
 
 }
