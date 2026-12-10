@@ -40,6 +40,7 @@ public class PausaController : MonoBehaviour
         pausaActiva = true;
         Time.timeScale = 0f;
         GuardarYDesactivarAudioListeners(SceneManager.GetActiveScene());
+        ActivarMusicaPausa();
 
         sistemasEventoJuego.Clear();
         foreach (EventSystem sistema in FindObjectsByType<EventSystem>())
@@ -74,6 +75,7 @@ public class PausaController : MonoBehaviour
             SceneManager.SetActiveScene(juego);
 
         DesactivarAudioListeners(overlay);
+        RestaurarMusicaJuego();
         AsyncOperation descarga = SceneManager.UnloadSceneAsync(overlay);
         if (descarga == null)
         {
@@ -283,6 +285,18 @@ public class PausaController : MonoBehaviour
             listener.enabled = false;
     }
 
+    private static void ActivarMusicaPausa()
+    {
+        if (BGManager.Instance != null)
+            BGManager.Instance.ActivarMusicaPausa();
+    }
+
+    private static void RestaurarMusicaJuego()
+    {
+        if (BGManager.Instance != null)
+            BGManager.Instance.RestaurarMusicaJuego();
+    }
+
     private static List<AudioListener> ObtenerAudioListeners(Scene escena)
     {
         List<AudioListener> listeners = new List<AudioListener>();
@@ -293,5 +307,10 @@ public class PausaController : MonoBehaviour
             listeners.AddRange(objeto.GetComponentsInChildren<AudioListener>(true));
 
         return listeners;
+    }
+
+    public static void SonidoClic()
+    {
+        SFXManager.Instance.SonidoClicNormal();
     }
 }

@@ -54,14 +54,19 @@ public class GameManager : MonoBehaviour
         if (escenaNivelCompletado == "1Jugadores 5")
         {
             SceneManager.LoadScene("Ganado");
+            SFXManager.Instance.SonidoGanado();
+
         }
         else if (escenaNivelCompletado == "2Jugadores 5")
         {
             SceneManager.LoadScene("Ganado");
+            SFXManager.Instance.SonidoGanado();
+
         }
         else
         {
             SceneManager.LoadScene("SigienteNivel");
+            SFXManager.Instance.SonidoBeep();
         }
 
     }
@@ -115,5 +120,14 @@ public class GameManager : MonoBehaviour
         }
 
         SceneManager.LoadScene(escena);
+    }
+
+    public static void SonidoEnHistoria()
+    {
+        SFXManager.Instance.SonidoBeep();
+    }
+    public static void SonidoSiguientePagina()
+    {
+        SFXManager.Instance.SonidoBring();
     }
 }
