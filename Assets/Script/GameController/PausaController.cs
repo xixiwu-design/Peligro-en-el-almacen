@@ -52,6 +52,8 @@ public class PausaController : MonoBehaviour
             sistema.enabled = false;
         }
 
+        SFXManager.Instance.SonidoClicNormal();
+
         CargarOverlay(EscenaPausa);
     }
 
@@ -95,6 +97,7 @@ public class PausaController : MonoBehaviour
 
         LimpiarEstadoPausa();
         Time.timeScale = 1f;
+        SFXManager.Instance.SonidoClicNormal();
         SceneManager.LoadScene(escena);
     }
 

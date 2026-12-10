@@ -13,6 +13,8 @@ public class SFXManager : MonoBehaviour
     public AudioClip Ganado;
     public AudioClip Fallado;
     public AudioClip Colision;
+
+    //Tan ruido ahora no aplica
     public AudioClip Caminando;
 
     //Si colisiona con algo (jugador o caja) si se puede implementar 
@@ -66,7 +68,7 @@ public class SFXManager : MonoBehaviour
 
     public void SonidoColision()
     {
-        ReproducirSonido(Colision);
+        ReproducirSonido(Colision, 0.3f);
     }
 
     public void SonidoCaminando()
@@ -87,5 +89,4 @@ public class SFXManager : MonoBehaviour
     {
         ReproducirSonido(ToTheNextLevel);
     }
-
 }
