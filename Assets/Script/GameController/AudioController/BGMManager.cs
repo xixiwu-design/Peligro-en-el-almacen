@@ -26,7 +26,7 @@ public class BGManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         SceneManager.sceneLoaded += CambiarMusica;
-        SceneManager.sceneUnloaded += AlDescargarEscena;
+        musica.ignoreListenerPause = true;
     }
 
     private void Start()
@@ -36,6 +36,9 @@ public class BGManager : MonoBehaviour
 
     private void CambiarMusica(Scene escena, LoadSceneMode modo)
     {
+        if (modo == LoadSceneMode.Additive)
+            return;
+
         AudioClip nuevaMusica = null;
 
         if (escena.name == "Menu" ||
@@ -76,7 +79,24 @@ public class BGManager : MonoBehaviour
         if (musica.clip == nuevaMusica)
             return;
 
-        musica.Stop();
+        CambiarMusicaDirectamente(nuevaMusica);
+    }
+
+    public void ActivarMusicaPausa()
+    {
+        CambiarMusicaDirectamente(PausaBGM);
+    }
+
+    public void RestaurarMusicaJuego()
+    {
+        CambiarMusica(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+    }
+
+    private void CambiarMusicaDirectamente(AudioClip nuevaMusica)
+    {
+        if (musica.clip == nuevaMusica)
+            return;
+
         musica.clip = nuevaMusica;
 
         if (nuevaMusica != null)
@@ -86,19 +106,8 @@ public class BGManager : MonoBehaviour
         }
     }
 
-    private void AlDescargarEscena(Scene escena)
-    {
-        if (escena.name == "EscenaPausa" ||
-            escena.name == "EscenaInstrucciones" ||
-            escena.name == "EscenaSonido")
-        {
-            CambiarMusica(SceneManager.GetActiveScene(), LoadSceneMode.Single);
-        }
-    }
-
     private void OnDestroy()
     {
         SceneManager.sceneLoaded -= CambiarMusica;
-        SceneManager.sceneUnloaded -= AlDescargarEscena;
     }
 }

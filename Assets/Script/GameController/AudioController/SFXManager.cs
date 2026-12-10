@@ -7,9 +7,19 @@ public class SFXManager : MonoBehaviour
     [Header("Sonidos")]
     public AudioSource sonido;
 
-    public AudioClip Clic;
-    public AudioClip Caja;
-    public AudioClip SiguientePagina;
+    public AudioClip ClicBoton;
+    public AudioClip CajaMove;
+    //Si caja se mueve
+    public AudioClip Ganado;
+    public AudioClip Fallado;
+    public AudioClip Colision;
+    public AudioClip Caminando;
+
+    //Si colisiona con algo (jugador o caja) si se puede implementar 
+    public AudioClip ToTheNextLevel;
+
+    public AudioClip Sonido_Beep;
+    public AudioClip Sonido_Bring;
 
     private void Awake()
     {
@@ -24,29 +34,58 @@ public class SFXManager : MonoBehaviour
     }
 
     // Reproducir un sonido
-    public void ReproducirSonido(AudioClip clip)
+    public void ReproducirSonido(AudioClip clip, float volumen = 1f)
     {
         if (clip != null)
         {
-            sonido.PlayOneShot(clip);
+            sonido.PlayOneShot(clip, volumen);
         }
     }
 
     // Sonido de clic boton
     public void SonidoClicNormal()
     {
-        ReproducirSonido(Clic);
+        ReproducirSonido(ClicBoton);
     }
 
     // Sonido de empujar caja
     public void SonidoCaja()
     {
-        ReproducirSonido(Caja);
+        ReproducirSonido(CajaMove);
+    }
+
+    public void SonidoGanado()
+    {
+        ReproducirSonido(Ganado);
+    }
+
+    public void SonidoFallado()
+    {
+        ReproducirSonido(Fallado, 0.3f);
+    }
+
+    public void SonidoColision()
+    {
+        ReproducirSonido(Colision);
+    }
+
+    public void SonidoCaminando()
+    {
+        ReproducirSonido(Caminando);
+    }
+
+    public void SonidoBeep()
+    {
+        ReproducirSonido(Sonido_Beep);
+    }
+    public void SonidoBring()
+    {
+        ReproducirSonido(Sonido_Bring);
     }
 
     public void SonidoSiguientePagina()
     {
-        ReproducirSonido(SiguientePagina);
+        ReproducirSonido(ToTheNextLevel);
     }
 
 }
