@@ -11,8 +11,12 @@ public class Jugador2Controller : MonoBehaviour
     [Header("Componentes")]
     [SerializeField] private Rigidbody rb;
 
+    [SerializeField] public Animator animatorController;
+
     private JugadorColisionController colision;
     private Vector3 direccionMovimiento;
+
+    JugadorColisionController jugadorColisionController;
 
     void Awake()
     {
@@ -20,6 +24,9 @@ public class Jugador2Controller : MonoBehaviour
             rb = GetComponent<Rigidbody>();
 
         colision = GetComponent<JugadorColisionController>();
+
+        jugadorColisionController =
+            GetComponent<JugadorColisionController>();
     }
 
     void Update()
@@ -30,13 +37,23 @@ public class Jugador2Controller : MonoBehaviour
             return;
         }
 
+        // Leer movimiento con las flechas
+        Moviment();
+    }
+
+    void LateUpdate()
+    {
+        ActualizarAnimacion();
+    }
+
+    void Moviment()
+    {
         // Movimiento Horizontal (X)
         float movimentoHorizontal =
-            Keyboard.current.leftArrowKey.isPressed ? -1f :
-            Keyboard.current.rightArrowKey.isPressed ? 1f :
-            0f;
+      Keyboard.current.leftArrowKey.isPressed ? -1f :
+      Keyboard.current.rightArrowKey.isPressed ? 1f :
+      0f;
 
-        // Movimiento Vertical (Z)
         float movimentoVertical =
             Keyboard.current.upArrowKey.isPressed ? 1f :
             Keyboard.current.downArrowKey.isPressed ? -1f :
@@ -47,6 +64,29 @@ public class Jugador2Controller : MonoBehaviour
             0f,
             movimentoVertical
         ).normalized;
+    }
+
+    void ActualizarAnimacion()
+    {
+        if (animatorController == null ||
+            jugadorColisionController == null)
+            return;
+
+        // Comprobar si existe movimiento
+        bool estaCaminando =
+            direccionMovimiento.sqrMagnitude > 0.001f;
+
+        // Comprobar si realmente está empujando una caja
+        bool estaEmpujando =
+            jugadorColisionController.GetEmpujando();
+
+        // Prioridad de animaciones
+        bool animacionEmpujar = estaCaminando && estaEmpujando;
+        bool animacionCaminar = estaCaminando && !estaEmpujando;
+
+        // Actualizar Animator
+        animatorController.SetBool("Caminar", animacionCaminar);
+        animatorController.SetBool("Empujar", animacionEmpujar);
     }
 
     void FixedUpdate()
@@ -91,9 +131,10 @@ public class Jugador2Controller : MonoBehaviour
             );
         }
 
+        // Girar según la dirección de entrada
         Quaternion rotacion =
             Quaternion.LookRotation(direccionMovimiento) *
-            Quaternion.Euler(0f, -90f, 0f);
+            Quaternion.Euler(0f, 0f, 0f);
 
         rb.MoveRotation(rotacion);
 
@@ -102,14 +143,17 @@ public class Jugador2Controller : MonoBehaviour
         if (colision.EstaEmpujandoCaja)
             return;
 
+        // Calcular la velocidad de cada eje
         float velocidadX = 0f;
         float velocidadZ = 0f;
 
-        bool soloHorizontal = Mathf.Abs(direccionMovimiento.x) > 0.01f &&
-                      Mathf.Abs(direccionMovimiento.z) < 0.01f;
+        bool soloHorizontal =
+            Mathf.Abs(direccionMovimiento.x) > 0.01f &&
+            Mathf.Abs(direccionMovimiento.z) < 0.01f;
 
-        bool soloVertical = Mathf.Abs(direccionMovimiento.z) > 0.01f &&
-                            Mathf.Abs(direccionMovimiento.x) < 0.01f;
+        bool soloVertical =
+            Mathf.Abs(direccionMovimiento.z) > 0.01f &&
+            Mathf.Abs(direccionMovimiento.x) < 0.01f;
 
         if (soloHorizontal)
         {
@@ -136,6 +180,7 @@ public class Jugador2Controller : MonoBehaviour
             velocidadZ
         ) * distancia;
 
+        // Aplicar el movimiento
         if (desplazamiento != Vector3.zero)
         {
             rb.MovePosition(rb.position + desplazamiento);
