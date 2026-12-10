@@ -4311,11 +4311,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0db90aa7f133f74c8945633258767bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimacionController
-  velocidad: 40
-  animator: {fileID: 5866666021909216657, guid: 986d0ff7302ffdd4b83761c748afb1af, type: 3}
-  rb: {fileID: 0}
-  colision: {fileID: 0}
-  direccionMovimiento: {x: 0, y: 0, z: 0}
 --- !u!4 &966404174 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -3910990755373119420, guid: 3aeef9fe79773314baf011576ce6fa7c, type: 3}

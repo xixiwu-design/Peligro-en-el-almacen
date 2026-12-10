@@ -47,6 +47,8 @@ public class CajaController : MonoBehaviour
         if (jugador == null || direccion == Vector3.zero)
             return;
 
+        Debug.Log( "Jugador que registra empuje: " + jugador.IdJugador +
+        " | Objeto: " + jugador.name);
         solicitudes[jugador.IdJugador] = new SolicitudEmpuje
         {
             jugador = jugador,
@@ -134,6 +136,7 @@ public class CajaController : MonoBehaviour
             // CAJA GRANDE:
             // Dos jugadores deben empujar en la misma dirección.
             empujadores = ObtenerTodosLosEmpujadores();
+            Debug.Log("Empujadores detectados: " + empujadores.Count);
 
             if (empujadores.Count == 0)
                 return;
@@ -141,6 +144,7 @@ public class CajaController : MonoBehaviour
             direccion = empujadores[0].direccion;
 
             empujadores = ObtenerEmpujadores(direccion);
+            Debug.Log("Empujadores válidos: " + empujadores.Count);
 
             if (empujadores.Count < 2)
                 return;
@@ -207,32 +211,42 @@ public class CajaController : MonoBehaviour
     }
 
     // Obtener todos los jugadores con solicitudes válidas
-    private List<SolicitudEmpuje> ObtenerTodosLosEmpujadores()
+ private List<SolicitudEmpuje> ObtenerTodosLosEmpujadores()
+{
+    List<SolicitudEmpuje> resultado =
+        new List<SolicitudEmpuje>();
+
+    LimpiarSolicitudes();
+
+    Debug.Log("Solicitudes almacenadas: " + solicitudes.Count);
+
+    foreach (SolicitudEmpuje solicitud in solicitudes.Values)
     {
-        List<SolicitudEmpuje> resultado =
-            new List<SolicitudEmpuje>();
+        if (solicitud.jugador == null)
+            continue;
 
-        LimpiarSolicitudes();
+        bool mismoLado = EstaEnElMismoLado(
+            solicitud,
+            solicitud.direccion
+        );
 
-        foreach (SolicitudEmpuje solicitud in solicitudes.Values)
-        {
-            if (solicitud.jugador == null)
-                continue;
+        Debug.Log(
+            "Jugador: " + solicitud.jugador.name +
+            " | ID: " + solicitud.jugador.IdJugador +
+            " | Misma dirección/lado: " + mismoLado +
+            " | Dirección: " + solicitud.direccion
+        );
 
-            // Cada jugador debe estar detrás de la caja
-            // respecto a su propia dirección.
-            if (!EstaEnElMismoLado(
-                solicitud,
-                solicitud.direccion))
-            {
-                continue;
-            }
+        if (!mismoLado)
+            continue;
 
-            resultado.Add(solicitud);
-        }
-
-        return resultado;
+        resultado.Add(solicitud);
     }
+
+    Debug.Log("Resultado final: " + resultado.Count);
+
+    return resultado;
+}
 
     // Obtener jugadores que empujan en la misma dirección y desde el mismo lado
     private List<SolicitudEmpuje> ObtenerEmpujadores(

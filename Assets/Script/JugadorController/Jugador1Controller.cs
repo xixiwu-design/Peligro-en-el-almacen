@@ -179,4 +179,19 @@ public class Jugador1Controller : MonoBehaviour
             rb.MovePosition(rb.position + desplazamiento);
         }
     }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if(collision.gameObject.tag == "CajaMoviDoble")
+        {
+            Debug.Log("Colisiona con la caja");
+        }       
+    }
+    void OnCollisionExit(Collision collision)
+    {
+        if(collision.gameObject.tag == "CajaMoviDoble")
+        {
+            Debug.Log("Deja de colisionar con la caja");
+        }       
+    }
 }
