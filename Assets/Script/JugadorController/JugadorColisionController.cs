@@ -14,8 +14,9 @@ public class JugadorColisionController : MonoBehaviour
     [SerializeField] private Collider jugadorCollider;
     [SerializeField] private Rigidbody rb;
     [SerializeField] public Animator animatorController;
-   
+
     bool estaEmpujando = false;
+    float tiempoUltimoSonido = 0f;
 
 
     private CajaController cajaActual;
@@ -34,8 +35,8 @@ public class JugadorColisionController : MonoBehaviour
         if (rb == null)
             rb = GetComponent<Rigidbody>();
 
-       
-            
+
+
     }
     public bool GetEmpujando()
     {
@@ -84,7 +85,7 @@ public class JugadorColisionController : MonoBehaviour
         return false;
     }
 
-// Comprobar si el jugador está centrado frente a la caja (no se permite empujar desde un ángulo)
+    // Comprobar si el jugador está centrado frente a la caja (no se permite empujar desde un ángulo)
     private bool EstaCentradoFrenteALaCaja(
         Collider cajaCollider,
         Vector3 direccion)
@@ -204,10 +205,28 @@ public class JugadorColisionController : MonoBehaviour
                 impacto.GetComponentInParent<JugadorColisionController>();
 
             if (otro != null && otro != this)
+            {
+                if (PuedeReproducirColision() &&
+                    SFXManager.Instance != null)
+                {
+                    SFXManager.Instance.SonidoColision();
+                }
+
                 return true;
+            }
         }
 
         return false;
+    }
+
+
+    private bool PuedeReproducirColision()
+    {
+        if (Time.time - tiempoUltimoSonido < 0.75f)
+            return false;
+
+        tiempoUltimoSonido = Time.time;
+        return true;
     }
 
     // Comprobar si el jugador puede acompañar el movimiento de la caja
@@ -291,15 +310,15 @@ public class JugadorColisionController : MonoBehaviour
     }
 
     private void CancelarEmpuje()
-{
-    if (cajaActual != null)
     {
-        cajaActual.CancelarEmpuje(this);
-        cajaActual = null;
-    }
+        if (cajaActual != null)
+        {
+            cajaActual.CancelarEmpuje(this);
+            cajaActual = null;
+        }
 
-    estaEmpujando = false;
-}
+        estaEmpujando = false;
+    }
 
     void OnDisable()
     {

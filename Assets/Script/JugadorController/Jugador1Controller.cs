@@ -17,6 +17,7 @@ public class Jugador1Controller : MonoBehaviour
     private Vector3 direccionMovimiento;
     JugadorColisionController jugadorColisionController;
     bool estaEmpujando = false;
+
     void Awake()
     {
         if (rb == null)
@@ -27,7 +28,7 @@ public class Jugador1Controller : MonoBehaviour
         jugadorColisionController = this.gameObject.GetComponent<JugadorColisionController>();
     }
 
-   void Update()
+    void Update()
     {
         if (Keyboard.current == null)
         {
@@ -35,7 +36,7 @@ public class Jugador1Controller : MonoBehaviour
             return;
         }
 
-    // Leer movimiento WASD
+        // Leer movimiento WASD
         Moviment();
     }
     void LateUpdate()
@@ -182,16 +183,16 @@ public class Jugador1Controller : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
-        if(collision.gameObject.tag == "CajaMoviDoble")
+        if (collision.gameObject.tag == "CajaMoviDoble")
         {
             Debug.Log("Colisiona con la caja");
-        }       
+        }
     }
     void OnCollisionExit(Collision collision)
     {
-        if(collision.gameObject.tag == "CajaMoviDoble")
+        if (collision.gameObject.tag == "CajaMoviDoble")
         {
             Debug.Log("Deja de colisionar con la caja");
-        }       
+        }
     }
 }
