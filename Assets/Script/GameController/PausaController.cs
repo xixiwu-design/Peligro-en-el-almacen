@@ -312,8 +312,40 @@ public class PausaController : MonoBehaviour
         return listeners;
     }
 
+    public static void ActivarBGM()
+    {
+        SonidoClic();
+        if (BGManager.Instance != null && BGManager.Instance.musica != null)
+            BGManager.Instance.musica.mute = false;
+    }
+
+    public static void DesactivarBGM()
+    {
+        SonidoClic();
+        if (BGManager.Instance != null && BGManager.Instance.musica != null)
+            BGManager.Instance.musica.mute = true;
+    }
+
+    public static void ActivarSFX()
+    {
+        SonidoClic();
+        if (SFXManager.Instance != null && SFXManager.Instance.sonido != null)
+            SFXManager.Instance.sonido.mute = false;
+    }
+
+    public static void DesactivarSFX()
+    {
+        SonidoClic();
+        if (SFXManager.Instance != null && SFXManager.Instance.sonido != null)
+            SFXManager.Instance.sonido.mute = true;
+    }
+
     public static void SonidoClic()
     {
         SFXManager.Instance.SonidoClicNormal();
+    }
+    public static void SonidoAAA()
+    {
+        SFXManager.Instance.SonidoColision();
     }
 }
