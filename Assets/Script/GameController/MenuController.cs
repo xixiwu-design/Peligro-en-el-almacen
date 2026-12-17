@@ -28,4 +28,8 @@ public static void Menu()
         UnityEditor.EditorApplication.isPlaying = false;//在编辑器中停止运行
         #endif
     }
+    public static void SonidoClic()
+    {
+        SFXManager.Instance.SonidoClicNormal();
+    }
 }

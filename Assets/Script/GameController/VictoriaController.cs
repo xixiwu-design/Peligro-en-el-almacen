@@ -28,7 +28,11 @@ public class VictoriaController : MonoBehaviour
             return;
 
         // Registrar al jugador
-        enMeta.Add(jugador.IdJugador);
+        if (!enMeta.Add(jugador.IdJugador))
+            return;
+
+        if (SFXManager.Instance != null)
+            SFXManager.Instance.SonidoBeep();
 
         Debug.Log("Jugador " + jugador.IdJugador + " ha llegado a la meta.");
 

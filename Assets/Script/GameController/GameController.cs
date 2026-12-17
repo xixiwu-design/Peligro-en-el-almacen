@@ -25,15 +25,24 @@ public class GameManager : MonoBehaviour
     // inicia modo solo
     public void IniciarModoSolo()
     {
-        DosJugadores = false;
+        EstablecerModo(false);
         SceneManager.LoadScene("1Jugadores 1");
     }
 
-    // Inicia modo dole
     public void IniciarModoDoble()
     {
-        DosJugadores = true;
+        EstablecerModo(true);
         SceneManager.LoadScene("2Jugadores 1");
+    }
+
+    private void EstablecerModo(bool dosJugadores)
+    {
+        DosJugadores = dosJugadores;
+
+        if (Instance != null)
+            Instance.DosJugadores = dosJugadores;
+
+        Debug.Log("Modo actual: " + dosJugadores);
     }
 
     // Cuando termina nivel ir al Sigiente Pagina
@@ -45,14 +54,19 @@ public class GameManager : MonoBehaviour
         if (escenaNivelCompletado == "1Jugadores 5")
         {
             SceneManager.LoadScene("Ganado");
+            SFXManager.Instance.SonidoGanado();
+
         }
         else if (escenaNivelCompletado == "2Jugadores 5")
         {
             SceneManager.LoadScene("Ganado");
+            SFXManager.Instance.SonidoGanado();
+
         }
         else
         {
             SceneManager.LoadScene("SigienteNivel");
+            SFXManager.Instance.SonidoBeep();
         }
 
     }
@@ -106,5 +120,14 @@ public class GameManager : MonoBehaviour
         }
 
         SceneManager.LoadScene(escena);
+    }
+
+    public static void SonidoEnHistoria()
+    {
+        SFXManager.Instance.SonidoBeep();
+    }
+    public static void SonidoSiguientePagina()
+    {
+        SFXManager.Instance.SonidoBring();
     }
 }

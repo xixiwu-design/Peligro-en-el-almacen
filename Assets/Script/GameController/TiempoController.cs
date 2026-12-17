@@ -31,6 +31,8 @@ public class TestTiempo : MonoBehaviour
             PlayerPrefs.SetString("Escena", SceneManager.GetActiveScene().name);
             PlayerPrefs.Save();
             SceneManager.LoadScene("Fallado");
+            SFXManager.Instance.SonidoFallado();
+
         }
     }
 }
