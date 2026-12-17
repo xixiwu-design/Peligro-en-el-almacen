@@ -12,9 +12,6 @@ public class PausaController : MonoBehaviour
     // Variables para controlar el estado de pausa y las escenas involucradas
     private static readonly List<EventSystem> sistemasEventoJuego =
         new List<EventSystem>();
-    private static readonly Dictionary<AudioListener, bool> estadoAudioListenersJuego =
-        new Dictionary<AudioListener, bool>();
-
     //Estado de pausa
     private static bool pausaActiva;
     //Guardar escena juego 
@@ -39,7 +36,6 @@ public class PausaController : MonoBehaviour
         //Si esta pausando velocidad del tiempo = 0 (normal 1)
         pausaActiva = true;
         Time.timeScale = 0f;
-        GuardarYDesactivarAudioListeners(SceneManager.GetActiveScene());
         ActivarMusicaPausa();
 
         sistemasEventoJuego.Clear();
@@ -76,13 +72,11 @@ public class PausaController : MonoBehaviour
         if (juego.IsValid() && juego.isLoaded)
             SceneManager.SetActiveScene(juego);
 
-        DesactivarAudioListeners(overlay);
         RestaurarMusicaJuego();
         AsyncOperation descarga = SceneManager.UnloadSceneAsync(overlay);
         if (descarga == null)
         {
             Debug.LogError("No se pudo cerrar la escena de pausa.");
-            ActivarAudioListeners(overlay);
             return;
         }
 
@@ -150,8 +144,6 @@ public class PausaController : MonoBehaviour
             return;
         }
 
-        DesactivarAudioListeners(overlayAnterior);
-
         // Primero cargar la nueva pantalla
         AsyncOperation carga =
             SceneManager.LoadSceneAsync(nombreEscena, LoadSceneMode.Additive);
@@ -159,7 +151,6 @@ public class PausaController : MonoBehaviour
         if (carga == null)
         {
             Debug.LogError("No se pudo cargar la nueva pantalla.");
-            ActivarAudioListeners(overlayAnterior);
             return;
         }
 
@@ -171,11 +162,10 @@ public class PausaController : MonoBehaviour
             if (!nuevoOverlay.IsValid() || !nuevoOverlay.isLoaded)
             {
                 Debug.LogError("La nueva pantalla no se cargó correctamente.");
-                ActivarAudioListeners(overlayAnterior);
                 return;
             }
 
-            ActivarAudioListeners(nuevoOverlay);
+            DesactivarAudioListeners(nuevoOverlay);
             escenaOverlayActual = nombreEscena;
             SceneManager.SetActiveScene(nuevoOverlay);
 
@@ -213,7 +203,7 @@ public class PausaController : MonoBehaviour
             }
 
             escenaOverlayActual = nombreEscena;
-            ActivarAudioListeners(overlay);
+            DesactivarAudioListeners(overlay);
             SceneManager.SetActiveScene(overlay);
         };
     }
@@ -228,8 +218,6 @@ public class PausaController : MonoBehaviour
         Scene juego = SceneManager.GetSceneByName(escenaJuegoPausada);
         if (juego.IsValid() && juego.isLoaded)
             SceneManager.SetActiveScene(juego);
-
-        RestaurarAudioListenersJuego();
 
         foreach (EventSystem sistema in sistemasEventoJuego)
         {
@@ -252,34 +240,6 @@ public class PausaController : MonoBehaviour
         escenaJuegoPausada = null;
         escenaOverlayActual = null;
         sistemasEventoJuego.Clear();
-        estadoAudioListenersJuego.Clear();
-    }
-
-    private static void GuardarYDesactivarAudioListeners(Scene escena)
-    {
-        estadoAudioListenersJuego.Clear();
-        foreach (AudioListener listener in ObtenerAudioListeners(escena))
-        {
-            estadoAudioListenersJuego.Add(listener, listener.enabled);
-            listener.enabled = false;
-        }
-    }
-
-    private static void RestaurarAudioListenersJuego()
-    {
-        foreach (KeyValuePair<AudioListener, bool> estado in estadoAudioListenersJuego)
-        {
-            if (estado.Key != null)
-                estado.Key.enabled = estado.Value;
-        }
-
-        estadoAudioListenersJuego.Clear();
-    }
-
-    private static void ActivarAudioListeners(Scene escena)
-    {
-        foreach (AudioListener listener in ObtenerAudioListeners(escena))
-            listener.enabled = true;
     }
 
     private static void DesactivarAudioListeners(Scene escena)
